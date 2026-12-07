@@ -22,11 +22,17 @@ void main() {
     });
 
     test('returns encoded translation for a known word', () {
-      expect(processor.encodeDecodeWord('Здраво'), 'H%C3%B3la');
+      expect(
+        processor.encodeDecodeWord(Uri.encodeQueryComponent('Здраво')),
+        'H%C3%B3la',
+      );
     });
 
     test('returns noword for an unknown word', () {
-      expect(processor.encodeDecodeWord('Непознато'), 'noword');
+      expect(
+        processor.encodeDecodeWord(Uri.encodeQueryComponent('Непознато')),
+        'noword',
+      );
     });
   });
 }
