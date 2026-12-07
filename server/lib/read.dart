@@ -19,15 +19,11 @@ class Read {
     final lines = utf8.decoder
       .bind(jsonPath.openRead())
       .transform(const LineSplitter());
-    try {
-      await for (var line in lines) {
-        jsonText = jsonText + line;
-      }
-      dictionaryJson = jsonDecode(jsonText);
-      return dictionaryJson;
-    } catch (_) {
-      print('err1or: $_');
+    await for (var line in lines) {
+      jsonText = jsonText + line;
     }
+    dictionaryJson = jsonDecode(jsonText);
+    return dictionaryJson;
   }
 
 }

@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:server/read.dart';
 import 'package:test/test.dart';
 
@@ -16,10 +18,11 @@ void main() {
 
     test('throws an exception if the file is not found', () async {
       final read = Read();
+      read.jsonPath = File('assets/missing-dictionary.json');
 
       expect(
         () async => await read.readJsonFile(),
-        throwsA(isA<Exception>()),
+        throwsA(isA<FileSystemException>()),
       );
     });
   });
