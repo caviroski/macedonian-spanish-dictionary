@@ -1,0 +1,26 @@
+name: Dart tests
+
+on:
+  push:
+    paths:
+      - "server/**"
+      - ".github/workflows/dart-tests.yml"
+  pull_request:
+    paths:
+      - "server/**"
+      - ".github/workflows/dart-tests.yml"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: dart-lang/setup-dart@v1
+        with:
+          sdk: 2.19.6
+      - name: Install dependencies
+        working-directory: server
+        run: dart pub get
+      - name: Run tests
+        working-directory: server
+        run: dart test

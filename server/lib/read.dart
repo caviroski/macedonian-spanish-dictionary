@@ -4,7 +4,7 @@ import 'dart:io';
 class Read {
 
   static final Read _singleton = Read._internal();
-  var jsonPath = File('../assets/dictionary.json');
+  var jsonPath = File('assets/dictionary.json');
   List<dynamic> dictionaryJson;
   
   factory Read() {
