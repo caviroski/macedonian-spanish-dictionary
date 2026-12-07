@@ -13,5 +13,14 @@ void main() {
       expect(dictionary.first['mkd'], 'Здраво');
       expect(dictionary.first['esp'], 'Hóla');
     });
+
+    test('throws an exception if the file is not found', () async {
+      final read = Read();
+
+      expect(
+        () async => await read.readJsonFile(),
+        throwsA(isA<Exception>()),
+      );
+    });
   });
 }
