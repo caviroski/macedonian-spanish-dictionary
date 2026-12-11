@@ -4,10 +4,12 @@ on:
   push:
     paths:
       - "server/**"
+      - "application/**"
       - ".github/workflows/dart-tests.yml"
   pull_request:
     paths:
       - "server/**"
+      - "application/**"
       - ".github/workflows/dart-tests.yml"
 
 jobs:
@@ -18,9 +20,15 @@ jobs:
       - uses: dart-lang/setup-dart@v1.8.2
         with:
           sdk: 2.19.6
-      - name: Install dependencies
+      - name: Install server dependencies
         working-directory: server
         run: dart pub get
-      - name: Run tests
+      - name: Run server tests
         working-directory: server
+        run: dart test
+      - name: Install application dependencies
+        working-directory: application
+        run: dart pub get
+      - name: Run application tests
+        working-directory: application
         run: dart test

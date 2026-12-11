@@ -1,4 +1,5 @@
 import 'dart:html';
+import 'package:application/input_validator.dart';
 
 void main() {
   querySelector('.translate-button').onClick.listen(onTranslateClick); 
@@ -11,23 +12,12 @@ void onTranslateClick(MouseEvent event) {
 
 void checkInput(String word) {
   var input = querySelector('.translation-display') as InputElement;
-  if (word == '') {
-    input.value = 'Please enter word';
-  } else if (isCyrillicWord(word)) {
+  var validationMessage = validateInput(word);
+  if (validationMessage == null) {
     getTranslatedWord(word);
-  } else if (!isWord(word)) {
-    input.value = 'Only words accepted';
-  } else if (isWord(word)) {
-    input.value = 'Only Macedonian Cyrillic words accepted';
+  } else {
+    input.value = validationMessage;
   }
-}
-
-bool isWord(String word) {
-  return RegExp(r'^[a-zA-Z]+$').hasMatch(word);
-}
-
-bool isCyrillicWord(String word) {
-  return RegExp(r'^[аАбБвВгГдДѓЃеЕжЖзЗѕЅиИјЈкКлЛљЉмМнНњЊоОпПрРсСтТќЌуУфФхХцЦчЧџЏшШ]+$').hasMatch(word);
 }
 
 void getTranslatedWord(String word) {

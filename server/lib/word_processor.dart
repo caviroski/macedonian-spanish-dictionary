@@ -13,7 +13,12 @@ class WordProcessor {
 
   String encodeDecodeWord(String word) {
     // Needed because shelf has problems with óéí characters
-    var decodeWord = Uri.decodeQueryComponent(word);
+    var decodeWord = word;
+    try {
+      decodeWord = Uri.decodeQueryComponent(word);
+    } catch (_) {
+      decodeWord = word;
+    }
     var translation = findWordInDictionary(decodeWord);
     if (translation == null) {
       return 'noword';
